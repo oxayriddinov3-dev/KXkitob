@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitoblar Olami | Elektron kutubxona</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+header {
+  background: #172554;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(120deg,#172554,#2563eb);
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  color: #dbeafe;
+}
+
+.search {
+  display: flex;
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.search button {
+  background: #f59e0b;
+  color: #172554;
+  padding: 0 25px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.categories button {
+  background: #ffffff20;
+  color: white;
+  border: 1px solid #ffffff60;
+  border-radius: 20px;
+  padding: 9px 15px;
+  cursor: pointer;
+}
+
+.categories button:hover {
+  background: #ffffff40;
+}
+
+main {
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.toolbar select {
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+  gap: 22px;
+}
+
+.book {
+  background: white;
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #0000000b;
+  display: flex;
+  flex-direction: column;
+  transition: .2s;
+}
+
+.book:hover {
+  transform: translateY(-5px);
+}
+
+.book img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background: #eef2ff;
+  border-radius: 7px;
+}
+
+.book h3 {
+  font-size: 15px;
+  margin: 12px 0 7px;
+}
+
+.book p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.book button {
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.book .favorite {
+  margin-top: 8px;
+  background: #fff1f2;
+  color: #dc2626;
+}
+
+.status {
+  text-align: center;
+  padding: 45px 15px;
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.status button {
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: #2563eb;
+  border: none;
+  color: white;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+#reader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.reader-box {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  max-width: 550px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.reader-box img {
+  max-height: 180px;
+  max-width: 120px;
+  object-fit: contain;
+  margin: 15px 0;
+}
+
+.reader-box h2 {
+  margin-bottom: 12px;
+}
+
+.reader-box p {
+  color: #475569;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.reader-box button {
+  padding: 12px 17px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 8px 5px 0 0;
+}
+
+.read-button {
+  background: #2563eb;
+  color: white;
+}
+
+.close-button {
+  background: #e2e8f0;
+}
+
+footer {
+  margin-top: 60px;
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  line-height: 1.8;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .search button {
+    padding: 0 14px;
+  }
+
+  .books {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .book img {
+    height: 180px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">📚 Kitoblar <span>Olami</span></div>
+
+  <nav>
+    <button onclick="home()">Bosh sahifa</button>
+    <button onclick="showFavorites()">❤️ Sevimlilar</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Kitoblar dunyosiga xush kelibsiz!</h1>
+  <p>O'zingiz yoqtirgan kitobni toping va mutolaa qiling.</p>
+
+  <div class="search">
+    <input
+      id="query"
+      type="search"
+      placeholder="Kitob nomi yoki muallifini yozing..."
+    >
+    <button onclick="searchBooks()">Qidirish</button>
+  </div>
+
+  <div class="categories">
+    <button onclick="quickSearch('programming')">Dasturlash</button>
+    <button onclick="quickSearch('history')">Tarix</button>
+    <button onclick="quickSearch('science')">Ilm-fan</button>
+    <button onclick="quickSearch('novels')">Romanlar</button>
+    <button onclick="quickSearch('psychology')">Psixologiya</button>
+    <button onclick="quickSearch('Uzbek literature')">O'zbek adabiyoti</button>
+  </div>
+</section>
+
+<main>
+
+  <div class="toolbar">
+    <h2 id="sectionTitle">📖 Kitoblar katalogi</h2>
+
+    <select id="language">
+      <option value="">Barcha tillar</option>
+      <option value="uz">O'zbekcha</option>
+      <option value="en">Inglizcha</option>
+      <option value="ru">Ruscha</option>
+    </select>
+  </div>
+
+  <div id="status" class="status">
+    Kitoblar yuklanmoqda...
+  </div>
+
+  <div class="books" id="books"></div>
+
+</main>
+
+<div id="reader" onclick="outsideClose(event)">
+  <div class="reader-box">
+
+    <h2 id="readerTitle"></h2>
+    <img id="readerImage" src="" alt="Kitob muqovasi">
+    <p id="readerAuthor"></p>
+    <p id="readerDescription"></p>
+    <p id="readerInfo"></p>
+
+    <button class="read-button" id="readButton">
+      📖 Kitobni o'qish
+    </button>
+
+    <button class="close-button" onclick="closeReader()">
+      Yopish
+    </button>
+
+  </div>
+</div>
+
+<footer>
+  <h3>📚 Kitoblar Olami</h3>
+  <p>Bilim olish — kelajak sari qadam!</p>
+  <p>© 2026 Kitoblar Olami</p>
+</footer>
+
+<script>
+
+const API = "https://www.googleapis.com/books/v1/volumes";
+
+const booksElement = document.getElementById("books");
+const statusElement = document.getElementById("status");
+
+let currentBooks = [];
+let favorites = JSON.parse(
+  localStorage.getItem("favorites") || "[]"
+);
+
+let favoritesMode = false;
+let lastQuery = "subject:fiction";
+
+// Xavfsiz xabar chiqarish
+function showStatus(message, retry = false) {
+  booksElement.innerHTML = "";
+  statusElement.style.display = "block";
+  statusElement.textContent = message;
+
+  if (retry) {
+    const button = document.createElement("button");
+    button.textContent = "Qayta urinish";
+    button.onclick = () => loadBooks(lastQuery);
+    statusElement.appendChild(document.createElement("br"));
+    statusElement.appendChild(button);
+  }
+}
+
+// KITOBLARNI QIDIRISH
+async function loadBooks(query = "subject:fiction") {
+
+  favoritesMode = false;
+  lastQuery = query;
+
+  document.getElementById("sectionTitle").textContent =
+    "📖 Kitoblar katalogi";
+
+  booksElement.innerHTML = "";
+
+  showStatus("⏳ Kitoblar qidirilmoqda...");
+
+  const lang = document.getElementById("language").value;
+
+  let url = API + "?q=" + encodeURIComponent(query)
+    + "&maxResults=40"
+    + "&printType=books"
+    + "&orderBy=relevance";
+
+  // Google Books'da o'zbekcha filtr natijalarni cheklashi mumkin.
+  // Shuning uchun uz tanlanganda filtr yuborilmaydi.
+  if (lang && lang !== "uz") {
+    url += "&langRestrict=" + encodeURIComponent(lang);
+  }
+
+  try {
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    currentBooks = data.items || [];
+
+    if (currentBooks.length === 0) {
+      showStatus(
+        "😔 Kitob topilmadi. Boshqa nom yoki muallif bilan qidirib ko'ring."
+      );
+      return;
+    }
+
+    statusElement.style.display = "none";
+
+    displayBooks(currentBooks);
+
+  } catch (error) {
+
+    console.error("Kitob qidirish xatosi:", error);
+
+    showStatus(
+      "Kitoblarni yuklab bo'lmadi. Internet aloqasini tekshiring. " +
+      "Xatolik: " + error.message,
+      true
+    );
+
+  }
+}
+
+// QIDIRISH TUGMASI
+function searchBooks() {
+
+  const query = document.getElementById("query")
+    .value.trim();
+
+  if (!query) {
+    alert("Kitob nomini yoki muallifini yozing!");
+    return;
+  }
+
+  document.getElementById("sectionTitle").textContent =
+    "🔎 Qidiruv natijalari";
+
+  loadBooks(query);
+}
+
+// TEZKOR QIDIRUV
+function quickSearch(query) {
+  document.getElementById("query").value = query;
+  loadBooks(query);
+}
+
+// KITOBLARNI EKRANGA CHIQARISH
+function displayBooks(items) {
+
+  booksElement.innerHTML = "";
+
+  items.forEach(item => {
+
+    const b = item.volumeInfo || {};
+
+    const title = b.title || "Nomsiz kitob";
+
+    const author = (b.authors || ["Muallif noma'lum"])
+      .join(", ");
+
+    const image = b.imageLinks?.thumbnail
+      ?.replace("http:", "https:") ||
+      "https://placehold.co/300x420/eef2ff/334155?text=No+Cover";
+
+    const card = document.createElement("div");
+    card.className = "book";
+
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = title;
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.src = "https://placehold.co/300x420/eef2ff/334155?text=No+Cover";
+    };
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const authorText = document.createElement("p");
+    authorText.textContent = author;
+
+    const read = document.createElement("button");
+    read.textContent = "📖 O'qish";
+    read.onclick = () => openReader(item);
+
+    const fav = document.createElement("button");
+    fav.className = "favorite";
+
+    fav.textContent = favorites.includes(item.id)
+      ? "❤️ Sevimlilarda"
+      : "♡ Sevimlilarga";
+
+    fav.onclick = () => toggleFavorite(item.id);
+
+    card.append(img, heading, authorText, read, fav);
+
+    booksElement.appendChild(card);
+
+  });
+
+}
+
+// KITOB MA'LUMOTLARI
+function openReader(item) {
+
+  const b = item.volumeInfo || {};
+
+  document.getElementById("readerTitle").textContent =
+    b.title || "Kitob";
+
+  document.getElementById("readerImage").src =
+    b.imageLinks?.thumbnail || "";
+
+  document.getElementById("readerAuthor").textContent =
+    "Muallif: " + (b.authors || ["Noma'lum"]).join(", ");
+
+  document.getElementById("readerDescription").textContent =
+    b.description
+      ? b.description.replace(/<[^>]*>/g, " ")
+      : "Kitob haqida tavsif mavjud emas.";
+
+  document.getElementById("readerInfo").textContent =
+    "Sahifalar: " + (b.pageCount || "Ma'lumot yo'q") +
+    " | Til: " + (b.language || "Noma'lum");
+
+  const button = document.getElementById("readButton");
+
+  const link = b.previewLink || b.infoLink;
+
+  button.disabled = !link;
+  button.style.opacity = link ? "1" : "0.5";
+
+  button.textContent = link
+    ? "📖 Kitobni onlayn ko'rish"
+    : "O'qish havolasi mavjud emas";
+
+  button.onclick = () => {
+    if (link) {
+      window.open(link, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  document.getElementById("reader").style.display = "flex";
+
+}
+
+// OYNANI YOPISH
+function closeReader() {
+  document.getElementById("reader").style.display = "none";
+}
+
+function outsideClose(event) {
+  if (event.target.id === "reader") {
+    closeReader();
+  }
+}
+
+// SEVIMLILAR
+function toggleFavorite(id) {
+
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(x => x !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  localStorage.setItem(
+    "favorites",
+    JSON.stringify(favorites)
+  );
+
+  if (favoritesMode) {
+    showFavorites();
+  } else {
+    displayBooks(currentBooks);
+  }
+
+}
+
+// SEVIMLI KITOBLARNI CHIQARISH
+async function showFavorites() {
+
+  favoritesMode = true;
+
+  document.getElementById("sectionTitle").textContent =
+    "❤️ Sevimli kitoblar";
+
+  booksElement.innerHTML = "";
+
+  if (!favorites.length) {
+    showStatus("Hozircha sevimli kitoblaringiz yo'q.");
+    return;
+  }
+
+  showStatus("⏳ Sevimli kitoblar yuklanmoqda...");
+
+  try {
+
+    const results = await Promise.all(
+      favorites.map(async id => {
+        const response = await fetch(
+          API + "/" + encodeURIComponent(id)
+        );
+
+        if (!response.ok) return null;
+
+        return await response.json();
+      })
+    );
+
+    const saved = results.filter(Boolean);
+
+    currentBooks = saved;
+
+    if (!saved.length) {
+      showStatus("Kitoblarni yuklab bo'lmadi.");
+      return;
+    }
+
+    statusElement.style.display = "none";
+    displayBooks(saved);
+
+  } catch (error) {
+    showStatus("Internet aloqasini tekshiring.", true);
+  }
+
+}
+
+// BOSH SAHIFA
+function home() {
+
+  document.getElementById("query").value = "";
+
+  document.getElementById("language").value = "";
+
+  loadBooks("subject:fiction");
+
+}
+
+// ENTER TUGMASI
+document.getElementById("query")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      searchBooks();
+    }
+  });
+
+// TIL O'ZGARGANDA
+document.getElementById("language")
+  .addEventListener("change", () => {
+
+    if (favoritesMode) {
+      showFavorites();
+      return;
+    }
+
+    const query = document.getElementById("query")
+      .value.trim();
+
+    loadBooks(query || "subject:fiction");
+
+  });
+
+// DASTLABKI KITOBLAR
+loadBooks("subject:fiction");
+
+</script>
+
+</body>
+</html>
